@@ -53,7 +53,6 @@ reviewSchema.statics.calcAverageRatings = async function(tourId){
             }
         }
     ])
-    console.log(stats.length > 0)
     if(stats){
         await Tour.findByIdAndUpdate(tourId,{
             ratingsAverage: stats[0].avgRating,

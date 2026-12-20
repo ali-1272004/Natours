@@ -7,7 +7,7 @@ const mongoSanitize = require('express-mongo-sanitize')
 const xss = require('xss-clean')
 const hpp = require('hpp')
 const cookieParser = require('cookie-parser')
-
+const compression = require('compression')
 const tourRouter = require('./routes/tourRoutes');
 const userRouter = require('./routes/userRoutes');
 const reviewRouter = require('./routes/reviewRoutes')
@@ -59,6 +59,9 @@ const limiter = rateLimit({
   message: 'Too many requests from this IP, please try again in an hour!'
 })
 app.use('/api',limiter);
+
+// compression => compress all the text sent to the client
+app.use(compression())
 
 // Development Logging
 if (process.env.NODE_ENV === 'development') {
