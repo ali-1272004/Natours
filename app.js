@@ -32,7 +32,7 @@ app.use(helmet({
       scriptSrc: ["'self'", 'https://api.mapbox.com', 'https://cdnjs.cloudflare.com'],
       styleSrc: ["'self'", 'https:', "'unsafe-inline'", 'https://api.mapbox.com'],
       imgSrc: ["'self'", 'data:', 'blob:', 'https://*.mapbox.com'],
-      connectSrc: ["'self'", 'https://*.mapbox.com', 'https://cdnjs.cloudflare.com', 'http://127.0.0.1:3000'],
+      connectSrc: ["'self'", 'https://*.mapbox.com', 'https://cdnjs.cloudflare.com'],
       fontSrc: ["'self'", 'https:', 'data:', 'https://*.mapbox.com'],
       workerSrc: ["'self'", 'blob:'],
     },
@@ -73,10 +73,16 @@ app.use(express.static(path.join(__dirname,'public')));
 
 // Test Middleware
 app.use((req, res, next) => {
-  req.requistTime = new Date().toISOString();
+  req.requestTime = new Date().toISOString();
   next();
 });
-
+// health check
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    status: 'success',
+    message: 'Server is healthy',
+  });
+});
 // router middleware
 app.use('/',viewRouter)
 app.use('/api/v1/tours', tourRouter);
