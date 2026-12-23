@@ -69,7 +69,7 @@ if (process.env.NODE_ENV === 'development') {
 }
 
 // serving static files
-app.use(express.static(path.join(__dirname,'public')));
+// app.use(express.static(path.join(__dirname,'public')));
 
 // Test Middleware
 app.use((req, res, next) => {
