@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 const env = require('dotenv');
-
 let server;
 
 // Handling uncaughtException
@@ -44,4 +43,4 @@ process.on('unhandledRejection',err =>{
   } else {
     process.exit(1)
   }
-})
+}) 
